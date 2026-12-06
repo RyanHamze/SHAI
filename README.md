@@ -12,74 +12,6 @@ It helps repurpose that computer as a local smart-home and AI hub: choose your
 apps, manage local AI and monitor the computer from SHAI's desktop tools.
 It does not install or replace Ubuntu. Ubuntu remains your operating system.
 
-### Individual Apps
-
-You can install one SHAI application without applying Setup, debloating Ubuntu
-or changing your theme. First make sure the download requirements are present:
-
-```bash
-sudo apt install curl python3 ca-certificates
-```
-
-Then copy and run only the command for the application you want:
-
-**AIA**
-
-```bash
-curl -fL https://raw.githubusercontent.com/RyanHamze/SHAI/main/install.sh -o /tmp/shai-install.sh && bash /tmp/shai-install.sh --app aia
-```
-
-**SHEALTH**
-
-```bash
-curl -fL https://raw.githubusercontent.com/RyanHamze/SHAI/main/install.sh -o /tmp/shai-install.sh && bash /tmp/shai-install.sh --app health
-```
-
-**SHAPP**
-
-```bash
-curl -fL https://raw.githubusercontent.com/RyanHamze/SHAI/main/install.sh -o /tmp/shai-install.sh && bash /tmp/shai-install.sh --app shapp
-```
-
-**Metadata Cleaner**
-
-```bash
-curl -fL https://raw.githubusercontent.com/RyanHamze/SHAI/main/install.sh -o /tmp/shai-install.sh && bash /tmp/shai-install.sh --app metadata
-```
-
-**SHDef**
-
-```bash
-curl -fL https://raw.githubusercontent.com/RyanHamze/SHAI/main/install.sh -o /tmp/shai-install.sh && bash /tmp/shai-install.sh --app shdef
-```
-
-**SHAI Setup**
-
-```bash
-curl -fL https://raw.githubusercontent.com/RyanHamze/SHAI/main/install.sh -o /tmp/shai-install.sh && bash /tmp/shai-install.sh --app setup
-```
-
-Each command downloads the same public bootstrap, verifies the pinned release
-and asks for sudo only when installation begins. The Setup option installs Setup
-and, in 0.17.0, the independently removable SHDef component; no cleanup or theme
-changes are applied until you approve them inside Setup. Do not run these commands
-with `sudo bash`.
-
-### SHDef
-
-SHDef provides locally approved network-protection levels and editable commands
-for each layer. `bash install.sh --app shdef` installs it independently, without
-the shared SHAI runtime or Setup. Installation and status refresh do not activate
-protection. Custom commands run as root and can weaken protection; review them
-and keep local console access. SHDef is not a certified air gap.
-See [SHDef in the user manual](docs/USER_GUIDE.md#shdef-local-network-protection).
-SHDef is included in the 0.17.0 test prerelease.
-
-After installation, the desktop SHAI folder contains your app launchers. Missing
-apps have an Install entry. Removing AIA preserves shared model files, security
-keys, integrations and Open WebUI. Its optional app-only cleanup clears chat and
-resets UI preferences, not shared configuration.
-
 ## Read Before Installing
 
 **Back up first. After you approve Setup, it can purge selected Ubuntu apps
@@ -125,11 +57,28 @@ models are selected later in SHAPP or AIA, not all preinstalled.
 
 ## Applications
 
-- **SHAI Setup:** review and approve initial configuration.
-- **SHAPP:** select optional applications and maintenance tasks.
-- **SHEALTH:** view local resource, service and network information.
-- **AIA:** manage local AI models, integrations and supported voice tools.
-- **Metadata Cleaner:** approved local ExifTool operations.
+- **[SHAI Setup](apps/setup/README.md):** review and approve initial configuration.
+- **[SHAPP](apps/shapp/README.md):** select optional applications and maintenance tasks.
+- **[SHEALTH](apps/shealth/README.md):** view local resource, service and network information.
+- **[AIA](apps/aia/README.md):** manage local AI models, integrations and supported voice tools.
+- **[SHDef](apps/shdef/README.md):** apply locally approved network-protection levels.
+- **[Metadata Cleaner](apps/metadata-cleaner/README.md):** run approved local ExifTool operations.
+
+## Install One Application
+
+The full SHAI installation above remains the primary and recommended path. For
+an existing Ubuntu computer that needs only one SHAI application, open that
+application's page above for its standalone command. Standalone installation
+does not run Setup, debloat Ubuntu or change the desktop theme.
+
+Every standalone command uses the same public `install.sh`, verifies the pinned
+release and asks for sudo only when package installation begins. Do not run the
+installer itself with `sudo bash`.
+
+After installation, the desktop SHAI folder contains installed app launchers.
+Missing apps have an Install entry. Removing AIA preserves shared model files,
+security keys, integrations and Open WebUI. Its optional app-only cleanup clears
+chat and resets UI preferences, not shared configuration.
 
 Features vary with the installed release, hardware and optional software.
 Normal local operation is designed not to require cloud services; explicitly
