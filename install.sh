@@ -191,7 +191,9 @@ if [[ ! -f "$work/component-source/usr/lib/shai-installer/shai-component-build" 
     sudo apt-get --no-remove --no-install-recommends -y install "$work/$PACKAGE"
     exec /usr/bin/shai-setup
 fi
-python3 "$work/component-source/usr/lib/shai-installer/shai-component-build" "$work/$PACKAGE" "$work/components" --app "$app"
+# The download workspace stays private (umask 077), while dpkg-deb requires
+# generated DEBIAN control directories to be at least mode 0755.
+( umask 022; python3 "$work/component-source/usr/lib/shai-installer/shai-component-build" "$work/$PACKAGE" "$work/components" --app "$app" )
 sudo apt-get --no-remove --no-install-recommends -y install "$work"/components/*.deb
 if [[ "$app" == shdef ]]; then
     exec /usr/bin/shdef
