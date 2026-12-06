@@ -14,12 +14,56 @@ It does not install or replace Ubuntu. Ubuntu remains your operating system.
 
 ### Individual Apps
 
-You can install AIA, SHEALTH, SHAPP or Metadata Cleaner without applying Setup,
-debloating Ubuntu or changing your theme. Download the same installer, then use
-`bash install.sh --app aia`, `--app health`, `--app shapp` or `--app metadata`.
-The installer verifies the published release first and asks for sudo when needed.
-`--app setup` installs Setup and, in 0.17.0, the independently removable SHDef
-component; no changes are applied until you approve them.
+You can install one SHAI application without applying Setup, debloating Ubuntu
+or changing your theme. First make sure the download requirements are present:
+
+```bash
+sudo apt install curl python3 ca-certificates
+```
+
+Then copy and run only the command for the application you want:
+
+**AIA**
+
+```bash
+curl -fL https://raw.githubusercontent.com/RyanHamze/SHAI/main/install.sh -o /tmp/shai-install.sh && bash /tmp/shai-install.sh --app aia
+```
+
+**SHEALTH**
+
+```bash
+curl -fL https://raw.githubusercontent.com/RyanHamze/SHAI/main/install.sh -o /tmp/shai-install.sh && bash /tmp/shai-install.sh --app health
+```
+
+**SHAPP**
+
+```bash
+curl -fL https://raw.githubusercontent.com/RyanHamze/SHAI/main/install.sh -o /tmp/shai-install.sh && bash /tmp/shai-install.sh --app shapp
+```
+
+**Metadata Cleaner**
+
+```bash
+curl -fL https://raw.githubusercontent.com/RyanHamze/SHAI/main/install.sh -o /tmp/shai-install.sh && bash /tmp/shai-install.sh --app metadata
+```
+
+**SHDef**
+
+```bash
+curl -fL https://raw.githubusercontent.com/RyanHamze/SHAI/main/install.sh -o /tmp/shai-install.sh && bash /tmp/shai-install.sh --app shdef
+```
+
+**SHAI Setup**
+
+```bash
+curl -fL https://raw.githubusercontent.com/RyanHamze/SHAI/main/install.sh -o /tmp/shai-install.sh && bash /tmp/shai-install.sh --app setup
+```
+
+Each command downloads the same public bootstrap, verifies the pinned release
+and asks for sudo only when installation begins. The Setup option installs Setup
+and, in 0.17.0, the independently removable SHDef component; no cleanup or theme
+changes are applied until you approve them inside Setup. Do not run these commands
+with `sudo bash`.
 
 ### SHDef
 
